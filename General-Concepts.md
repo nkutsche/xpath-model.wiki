@@ -4,6 +4,8 @@ This page describes general concepts in the XPath Model.
 
 Brackets are only implicit represented in the model. In the model the XML hierarchy describes the prescedence order of sub expressions. Brackets which does not have any semantic meaning have no representation in the model tree.
 
+See also on [Operation page](./Operations#brackets).
+
 ## QNames and Namespaces
 
 Node tests, function calls or variable references may have names in specific namespaces by using a prefix. As XPath does not include a namespace binding for prefixes this information needs to be provided on configuration level.
