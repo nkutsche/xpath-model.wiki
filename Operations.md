@@ -212,13 +212,14 @@ Model:
 The following operations are based on a inline variable binding:
 
 | Operation Type | Sample XPath Expression |
-|--|--|--|
+|--|--|
 | `let-binding` | `for $var in ... return ...` |
 | `for-loop` | `let $var := ... return ...` |
 | `some-satisfies` | `some $var in ... satisfies ...` |
 | `every-satisfies` | `every $var in ... satisfies ...` |
 
-In opposite of other operation the content of the regarding operation elements is starting with one or more `let` elements. The last child is an `arg` element marked by a `role` attribute with the value `return` or `satisfies`.
+
+In opposite of other operations, the content of the regarding operation elements is starting with one or more `let` elements. The last child is an `arg` element marked by a `role` attribute with the value `return` or `satisfies`.
 
 ##### Example
 
