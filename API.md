@@ -43,7 +43,7 @@ nk:xpath-model-value-template($value-template as xs:string, $config as map(xs:st
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$value-template` | `-` | `xs:string` | A value template as input. XPath expressions are marked by `{xpath}` |
-| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./#parser-configuration). |
+| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
 | `$fail-on-error` | `false()` | `xs:boolean` | If true, the function throws an error if the parsing result is not valid against the model schema. Otherwise it returns an `<ERROR>` element. |
 
 **Return value:** returns an `<value-template>` element representing the input value template `$value-template` in the XPath model. In cases of parsing or validation errors an `<ERROR>` element is returned, if `$fail-on-error` is `false`.
@@ -78,7 +78,7 @@ nk:xpath-serializer($expr as element(expr), $config as map(*)) as xs:string
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$expr` | `-` | `element(expr)` | A model representation of an XPath expression. |
-| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./#serializer-configuration). |
+| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./API#serializer-configuration). |
 
 **Return value:** serializes the input expression in the XPath model (`$expr`) to a string value. With the `$config` the serialization can be influenced. 
 
@@ -94,10 +94,10 @@ nk:xpath-serializer-hl($expr as element(expr), $config as map(*)) as node()*
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$expr` | `-` | `element(expr)` | A model representation of an XPath expression. |
-| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./#serializer-configuration). |
+| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./API#serializer-configuration). |
 
 
-**Return value:** serializes the input expression in the XPath model (`$expr`). With the `$config` the serialization can be influenced. The returned value is a node sequence produced by the [highlighter function](#serialization-with-syntax-highlighting) specified in the `$config`.
+**Return value:** serializes the input expression in the XPath model (`$expr`). With the `$config` the serialization can be influenced. The returned value is a node sequence produced by the [highlighter function](./API#serialization-with-syntax-highlighting) specified in the `$config`.
 
 ### `nk:value-template-serializer`
 
@@ -111,7 +111,7 @@ nk:value-template-serializer($expr as element(value-template), $config as map(*)
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$expr` | `-` | `element(value-template)` | A model representation of a valute template expression. |
-| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./#serializer-configuration). |
+| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./API#serializer-configuration). |
 
 **Return value:** serializes the input value template in the XPath model (`$expr`) to a string value. With the `$config` the serialization can be influenced. 
 
@@ -127,10 +127,10 @@ nk:value-template-serializer-hl($expr as element(value-template), $config as map
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$expr` | `-` | `element(value-template)` | A model representation of a value template expression. |
-| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./#serializer-configuration). |
+| `$config` | `map{}` | `map(*)` | Configuration map. See [serializer configuration](./API#serializer-configuration). |
 
 
-**Return value:** serializes the input value template in the XPath model (`$expr`). With the `$config` the serialization can be influenced. The returned value is a node sequence produced by the [highlighter function](#serialization-with-syntax-highlighting) specified in the `$config`.
+**Return value:** serializes the input value template in the XPath model (`$expr`). With the `$config` the serialization can be influenced. The returned value is a node sequence produced by the [highlighter function](./API#serialization-with-syntax-highlighting) specified in the `$config`.
 
 ### Serializer Configuration
 
@@ -140,7 +140,7 @@ nk:value-template-serializer-hl($expr as element(value-template), $config as map
 | `literal-string-quote` | `auto` | `xs:string` | Specifies which quote sign should be used to serialize literal string values. `double` → use always `"`, `single` → use always `'`, `auto` → dependent of the value, prefer `'`. |
 | `target-prefixes` | `()` | `map(xs:string, xs:string)?` | Specifies with a namespace-uri/prefix map the prefixes which should be used serializing the QNames of the model. |
 | `namespaces` | `map {}` | `map(xs:string, xs:string)?` | Specifies with a prefix/namespace-uri map the prefixes which should be used for serialization of the QNames of the model. Used only if `target-prefixes` is not present. The prefix `#default` is ommitted for element node tests or types. In case of two prefixes for the same namespace it takes the first (in alphabetical order). |
-| `highlighter` | `nk:default-highlighter#3` | `function()` | See [highlighting serialization](#serialization-with-syntax-highlighting). |
+| `highlighter` | `nk:default-highlighter#3` | `function()` | See [highlighting serialization](./API#serialization-with-syntax-highlighting). |
 | `spacing-strategy` | `#default` | `xs:string` | Currently there are two spacing strategies available: `#default` → spacing as best guess,  `always` → adds spaces between any operators. |
 
 ### Serialization with syntax highlighting
