@@ -1,6 +1,6 @@
 ### XPath Model
 
-* [[Overview]]
+* [[Home]]
 * [[General Concepts]]
 * [[Operations]]
 * [[Function Calls]]
