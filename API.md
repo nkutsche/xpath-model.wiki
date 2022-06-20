@@ -23,7 +23,7 @@ nk:xpath-model($xpath as xs:string, $config as map(xs:string, item()*), $fail-on
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$xpath` | `-` | `xs:string` | Plain XPath expression as input. |
-| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./#parser-configuration). |
+| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
 | `$fail-on-error` | `false()` | `xs:boolean` | If true, the function throws an error if the parsing result is not valid against the model schema. Otherwise it returns an `<ERROR>` element. |
 
 **Return value:** returns an `<expr>` element representing the input expression `$xpath` in the XPath model. In cases of parsing or validation errors an `<ERROR>` element is returned, if `$fail-on-error` is `false`.
