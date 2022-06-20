@@ -77,7 +77,7 @@ Model:
 
 ## Abbreviations
 
-Abbreviations are very helpful in XPath to avoid long expressions. As the XPath Model is not designed to write expressions in it but to express the meaning of an expression it does not map the abbreviations to specific structures. In contrast, it resolves any abbreviations to the semantic meaning:
+Abbreviations are very helpful in XPath to avoid long expressions. As the XPath Model is not designed to write expressions in it but to express the meaning of an expression it does not map the abbreviations to specific structures. On the contrary, it resolves any abbreviations to their semantic meaning:
 
 XPath:
 ```xpath
