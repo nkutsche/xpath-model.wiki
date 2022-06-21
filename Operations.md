@@ -168,7 +168,7 @@ The postfix operation (`type='postfix'`) represents implicit operations which ar
 * Dynamic function calls: `$foo()`, `(function(){...})()`
 * Map lookups: `$map?some-key`, `(map{...})?some-key`
 
-In the model the operation element contains only one arg element followed by one of: `<predicate>`, `<function-call>` or `<lookup>`.
+In the model the operation element contains only one `arg` element followed by one of: `<predicate>`, `<function-call>` or `<lookup>`.
 
 
 ##### Example
@@ -209,7 +209,7 @@ Model:
 
 #### Variable based Operations
 
-The following operations are based on a inline variable binding:
+The following operations are based on an inline variable binding:
 
 | Operation Type | Sample XPath Expression |
 |--|--|
