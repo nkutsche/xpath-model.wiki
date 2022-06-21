@@ -78,7 +78,7 @@ Model:
 
 ## Dynamic Function Calls
 
-Ony aspect of the high-order function concept is, to call functions dynamically. 
+One aspect of the high-order function concept is, to call functions dynamically. 
 
 XPath: 
 ```xpath
