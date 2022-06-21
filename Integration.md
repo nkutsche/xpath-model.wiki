@@ -22,7 +22,7 @@ This is always required. Choose one of the following integration strategies to p
 
 ## Manual Integration
 
-For manual integration you can just download the sources from GitHub or from Maven central. Unpack it and configure your Saxon to enable the package:
+For manual integration you can just download the *xpath-model-{version-nr}-src.zip* [from the GitHub release page](https://github.com/nkutsche/xpath-model/releases) or from [Maven central](https://repo1.maven.org/maven2/com/nkutsche/xpath-model/). Unpack it and configure your Saxon to enable the package:
 
 ```xml
 <configuration edition="HE" xmlns="http://saxon.sf.net/ns/configuration">
@@ -55,7 +55,7 @@ Add the following dependencies to your project POM:
 
 **Note:** Replace `XXX` with 100 or 110 depending if you have a Saxon 10.x or 11.x.
 
-Add an additional CLI command to your Saxon call:
+Add an additional CLI command `-init` to your Saxon call:
 
 ```bash
 java -cp $classpath net.sf.saxon.Transform -init:com.nkutsche.xslt.pkg.handler.PackageManager ...
