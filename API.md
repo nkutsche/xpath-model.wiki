@@ -193,7 +193,7 @@ Serialized result with syntax highlighting:
 
 ## Tool functions
 
-The project provides a collection of functions for misceleanous tasks working with the XPath Model. They are stored in the [src/main/resources/xsl/xpath-model-tools.xsl](https://github.com/nkutsche/xpath-model/blob/master/src/main/resources/xsl/xpath-model-tools.xsl).
+The project provides a collection of functions for miscellanous tasks working with the XPath Model. They are stored in the [src/main/resources/xsl/xpath-model-tools.xsl](https://github.com/nkutsche/xpath-model/blob/master/src/main/resources/xsl/xpath-model-tools.xsl).
 
 ### `nk:get-path-in-expression`
 
