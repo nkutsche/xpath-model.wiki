@@ -208,7 +208,7 @@ nk:get-path-in-expression($nodeTest as element(nodeTest), $exprContext as map(*)
 | `$nodeTest` | `-` | `element(nodeTest)` | A `nodeTest` element from an XPath Model instance. |
 | `$exprContext` | `-` | `map(*)` | A context object. See [context objects](./API#context-objects). |
 
-**Return value:** returns a sequence of [Context Path Objects](./API#context-path-objects) for the given `$nodeTest`.
+**Return value:** returns a sequence of [Path Objects](./API#path-objects) for the given `$nodeTest`.
 
 ### `nk:get-return-from-expr`
 
@@ -298,13 +298,13 @@ nk:serialize-steps($steps as array(map(xs:string, xs:string)), $namespaces as ma
 
 | Parameter | Default | Type | Description |
 |---|---|---|---|
-| `$steps` | `-` | `array(map(xs:string, xs:string))` | A [Context Path Object](./API#context-path-objects). |
+| `$steps` | `-` | `array(map(xs:string, xs:string))` | A [Path Object](./API#path-objects). |
 | `$namespaces` | `map{'':''}` | `map(xs:string, xs:string)` | A prefix→namespace URI mapping for QName serialization. |
 
 
-**Return value:** Returns the [Context Path Object](./API#context-path-objects) serialized to a string. 
+**Return value:** Returns the [Path Object](./API#path-objects) serialized to a string. 
 
-**Important:** this is just for visualisation of the Context Path Objects. For better understanding it follows the XPath syntax but it **is not** ensured, that the return value is a valid XPath expression!
+**Important:** this is just for visualisation of the Path Objects. For better understanding it follows the XPath syntax but it **is not** ensured, that the return value is a valid XPath expression!
 
 ### `nk:varQName`
 
@@ -318,7 +318,7 @@ nk:varQName($node as node()) as xs:QName
 |---|---|---|---|
 | `$node` | `-` | `node()` | The source node. |
 
-**Return value:** The same as the function `nk:QName` would return, just that unprefixed names are always in the `null` namespace. *Note:* this is just a small helper function for XSLT variable names.
+**Return value:** The same as the function [`nk:QName`](./API#nkqname) would return, just that unprefixed names are always in the `null` namespace. *Note:* this is just a small helper function for XSLT variable names.
 
 ### `nk:xsl-context`
 
@@ -343,46 +343,46 @@ Some tool functions are based on complex concepts which have to be described mor
 
 To analyze an XPath Model instance the context of the original expression (base expression) is required. For instance: if the expression contains variable references, only with the context you can make the lookup to its declaration.
 
-To provide the context, the tool functions knows a context object. The creation of the context object is dependend on the host language of the original expression. Currently this projects supports two host languages: XSLT and Schematron. To create a context object you can use the following functions:
+To provide the context, the tool functions knows context objects. The creation of the context object is depending on the host language of the original expression. Currently this project supports two host languages: XSLT and Schematron. To create a context object you can use the following functions:
 
-* [nk:sch-context](./API#nksch-context)
-* [nk:xsl-context](./API#nkxsl-context)
+* [`nk:sch-context`](./API#nksch-context)
+* [`nk:xsl-context`](./API#nkxsl-context)
 
 The Context Object is an XDM map with the following fields:
 
-| Key | Type | Description |
+| Key | Type | Value Description |
 |---|---|---|
-| `parent` | `function() as map(*)?` | Create a context object for the context providing expression. |
-| `variable-context` | `function($variableName as xs:QName) as map(*)?` | Look up for the declaration of the variable `$variableName` and create a context object for its expression (if it was declared with a single expression). |
-| `expr` | `element(expr)?` | This field contains the base expression of the context as XPath model instance |
-| `node` | `node()` | This field contains the XDM node which has the original expression as value (usuall an attribute, in rare cases text nodes or elements) |
+| `parent` | `function() as map(*)?` | A function which creates a context object for the expression which specifies the context of the base expression. |
+| `variable-context` | `function($variableName as xs:QName) as map(*)?` | A function which makes a look up for the declaration of the variable `$variableName` and creates a context object for its expression (if it was declared with a single expression). |
+| `expr` | `element(expr)?` | Base expression of the context as XPath model instance |
+| `node` | `node()` | XDM node which has the original expression as value (usually an attribute, in rare cases text nodes or elements) |
 
 The context object is expected as parameter of the function:
 
-* [nk:get-path-in-expression](./API#nkget-path-in-expression)
+* [`nk:get-path-in-expression`](./API#nkget-path-in-expression)
 
 
-##### Context Path Objects
+##### Path Objects
 
-To analyze XPath node tests it is useful to detect the context path of it's evaluation. The context path of the node test `@baz` in the expression `/foo[@id][parent::bar[1]/count(@baz) = 1]` is `/foo/parent::bar/@baz`. To have a common and simple way to express such context paths through a tree the Context Path Object were introduced.
+To analyze XPath node tests in the XPath Model it is useful to detect the context path of it's evaluation. The context path of the node test `@baz` in the expression `/foo[@id][parent::bar[1]/count(@baz) = 1]` is `/child::foo/parent::bar/@baz`. To have a common and simple way to express such context paths through a tree the Path Object were introduced.
 
-A Context Path Object is modeled an XDM array (`array(map(xs:string, xs:string))`). Each array member represents a step with a [Step Object](./API#step-object).
+A Path Object is modeled as XDM arrays (`array(map(xs:string, xs:string))`). Each array member represents a step with a [Step Object](./API#step-object).
 
-The Context Path Object is returned by the following function:
+The Path Object is returned by the following function:
 
-* [nk:get-path-in-expression](./API#nkget-path-in-expression)
+* [`nk:get-path-in-expression`](./API#nkget-path-in-expression)
 
-The Context Path Object is expected as parameter of the function:
+The Path Object is expected as parameter of the function:
 
-* [nk:serialize-steps](./API#nkserialize-steps)
+* [`nk:serialize-steps`](./API#nkserialize-steps)
 
 #### Step Object
 
-A step object is modeled as XDM map (`map(xs:string, xs:string)`) and created by an XPath Model `<nodeTest>` element. The map as always the following fields:
+A step object is modeled as XDM map (`map(xs:string, xs:string)`) and created by an XPath Model `<nodeTest>` element. The map has always the following fields:
 
-| Key | Reference to XPath Model | Description |
+| Key | Reference to XPath Model | Value Description |
 |---|---|---|
-| `axis` | `locationStep/@axis` | The XPath axis used to select the nodes. |
+| `axis` | `nodeTest/parent::locationStep/@axis` | The XPath axis used to select the nodes. |
 | `local-name` | `nodeTest/@name` |  A local name or `*`. Wildcards or generic node test have always `*` |
-| `namespace` | `nodeTest/@name` | A namespace uri or `*`. The null namespace is represented as an empty string. |
+| `namespace` | `nodeTest/@name` | A namespace URI or `*`. The null namespace is represented as an empty string. |
 | `kind` | `nodeTest/@kind` | Possible values: `element`, `attribute`, `text`, `processing-instruction`, `comment`, `document-node` and `node`. |
