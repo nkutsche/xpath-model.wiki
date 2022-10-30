@@ -304,7 +304,7 @@ nk:serialize-steps($steps as array(map(xs:string, xs:string)), $namespaces as ma
 
 **Return value:** Returns the [Context Path Object](./API#context-path-objects) serialized to a string. 
 
-**Important:** this is just visualisation of the Context Path Objects. For better understanding it follows the XPath syntax but it **is not** ensured, that the return value is a valid XPath expression!
+**Important:** this is just for visualisation of the Context Path Objects. For better understanding it follows the XPath syntax but it **is not** ensured, that the return value is a valid XPath expression!
 
 ### `nk:varQName`
 
