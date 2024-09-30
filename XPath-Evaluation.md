@@ -14,7 +14,7 @@ To evaluate an XPath expression the function `xpe:xpath-evaluate` has to be used
 
 ### Evaluation Context
 
-The evaluation context is provided as first function argument (`$context`). If the context is an empty sequence the evaluation context is empty. Usually the given XDM value is handled *as it self*. In case of [XDM Alias Representations](./#XDM-Alias-Representations) an effected item has to be provided in the alias representation form.
+The evaluation context is provided as first function argument (`$context`). If the context is an empty sequence the evaluation context is empty. Usually the given XDM value is handled *as it self*. In case of [XDM Alias Representations](#XDM-Alias-Representations) an effected item has to be provided in the alias representation form.
 
 
 ### XPath Expression
