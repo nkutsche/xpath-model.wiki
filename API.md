@@ -7,6 +7,7 @@ There are two parsing functions available:
 
 * `nk:xpath-model` to parse plain XPath expressions.
 * `nk:xpath-model-value-template` to parse (attribute or text) value templates.
+* `nk:xpath-type-model` to parse sequence type declarations (like `document-node(element(foo))`)
 
 
 ### `nk:xpath-model`
@@ -23,7 +24,7 @@ nk:xpath-model($xpath as xs:string, $config as map(xs:string, item()*), $fail-on
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$xpath` | `-` | `xs:string` | Plain XPath expression as input. |
-| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
+| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {},  'ignore-undeclared-namespaces' : true()}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
 | `$fail-on-error` | `false()` | `xs:boolean` | If true, the function throws an error if the parsing result is not valid against the model schema. Otherwise it returns an `<ERROR>` element. |
 
 **Return value:** returns an `<expr>` element representing the input expression `$xpath` in the XPath model. In cases of parsing or validation errors an `<ERROR>` element is returned, if `$fail-on-error` is `false`.
@@ -43,10 +44,27 @@ nk:xpath-model-value-template($value-template as xs:string, $config as map(xs:st
 | Parameter | Default | Type | Description |
 |---|---|---|---|
 | `$value-template` | `-` | `xs:string` | A value template as input. XPath expressions are marked by `{xpath}` |
-| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {}}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
+| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {},  'ignore-undeclared-namespaces' : true()}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
 | `$fail-on-error` | `false()` | `xs:boolean` | If true, the function throws an error if the parsing result is not valid against the model schema. Otherwise it returns an `<ERROR>` element. |
 
 **Return value:** returns an `<value-template>` element representing the input value template `$value-template` in the XPath model. In cases of parsing or validation errors an `<ERROR>` element is returned, if `$fail-on-error` is `false`.
+
+### `nk:xpath-type-model`
+
+Function signature:
+
+```xpath
+nk:xpath-type-model($type as xs:string) as element(itemType)?
+nk:xpath-type-model($type as xs:string, $config as map(xs:string, item()*)) as element(itemType)?
+```
+
+| Parameter | Default | Type | Description |
+|---|---|---|---|
+| `$type` | `-` | `xs:string` | Plain sequence type declaration as input. |
+| `$config` | `map {'validation-mode': 'lax', 'namespaces': map {},  'ignore-undeclared-namespaces' : true()}` | `map(xs:string, item()*)` | Configuration map. See [parser configuration](./API#parser-configuration). |
+
+**Return value:** returns an `<itemType>` element representing the input sequence type declaration in the XPath model.
+
 
 ### Parser Configuration
 
@@ -56,6 +74,7 @@ The parser configuration is provided by the second function parameter `$config` 
 |---|---|---|---|
 | `validation-mode` | `lax` | `xs:string` | In validation mode `lax` the returned model is not validated by the model schema. In mode `strict` the validation is performed. |
 | `namespaces` | `map {}` | `map(xs:string, xs:string)` | A prefix/namespace-uri map to specify a prefix binding for used prefixes in the XPath expression.|
+| `ignore-undeclared-namespaces` | `true()` | `xs:boolean` | If `true` namespace nodes with dummy namespaces are created for prefixes which was used in the XPath expression but not declared in `$config?namespaces`. Otherwise an error with the code `nk:xp-model-undelcared-prefix` is thrown. |
 
 ## Serializer functions
 
@@ -190,6 +209,23 @@ Serialized result with syntax highlighting:
     </span>
 </span>
 ```
+
+## XPath evaluation functions
+
+Function signature:
+
+```xpath
+xpe:xpath-evaluate($context as item()?, $xpath as xs:string, $execution-context as map(*)) as item()*
+xpe:xpath-evaluate($context as item()?, $xpath as xs:string) as item()*
+```
+
+| Parameter | Default | Type | Description |
+|---|---|---|---|
+| `$context` | `-` | `item()?` | Context of the evaluated expression. |
+| `$xpath` | `-` | `xs:string` | XPath expression to be evaluated in the context of `$context`. |
+| `$execution-context` | `map{}` | `map(*)` | The execution context provides static and dynamic context informations for the XPath evaluation. See [XPath Evaluation](./XPath-Evaluation#Execution-Context). |
+
+**Return value:** returns the return value of the evaluated expression `$xpath` in the given context `$context`. Read more about the evaluation in [XPath Evaluation](./XPath-Evaluation).
 
 ## Tool functions
 

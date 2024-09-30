@@ -53,7 +53,7 @@ Add the following dependencies to your project POM:
 </dependency>
 ```
 
-**Note:** Replace `XXX` with 100 or 110 depending if you have a Saxon 10.x or 11.x.
+**Note:** Replace `XXX` with 100, 110 or 120 depending if you use a Saxon 10.x, 11.x or 12.x.
 
 Add an additional CLI command `-init` to your Saxon call:
 

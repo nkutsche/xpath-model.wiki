@@ -10,3 +10,4 @@
 
 * [[API]]
 * [[Integration]]
+* [[XPath Evaluation]]
