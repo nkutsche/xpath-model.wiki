@@ -138,7 +138,7 @@ The possible map fields are described bellow.
 * **Default behavior:** No function will be overwritten.
 * **Affected functions:** Any function can be affected.
 
-See [Overwrite XPath Functions](.(#Overwrite-XPath-Functions).
+See [Overwrite XPath Functions](./#Overwrite-XPath-Functions).
 
 #### Extension Operators
 
@@ -148,7 +148,7 @@ See [Overwrite XPath Functions](.(#Overwrite-XPath-Functions).
 * **Default behavior:** No operator will be overwritten.
 * **Affected functions:** No function is affected.
 
-See [Overwrite XPath Operators](.(#Overwrite-XPath-Operators).
+See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
 
 #### Position
 
