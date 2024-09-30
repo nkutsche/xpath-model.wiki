@@ -138,7 +138,7 @@ The possible map fields are described bellow.
 * **Default behavior:** No function will be overwritten.
 * **Affected functions:** Any function can be affected.
 
-See [Overwrite XPath Functions](./#Overwrite-XPath-Functions).
+See [Overwrite XPath Functions](#Overwrite-XPath-Functions).
 
 #### Extension Operators
 
@@ -148,7 +148,7 @@ See [Overwrite XPath Functions](./#Overwrite-XPath-Functions).
 * **Default behavior:** No operator will be overwritten.
 * **Affected functions:** No function is affected.
 
-See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
+See [Overwrite XPath Operators](#Overwrite-XPath-Operators).
 
 #### Position
 
@@ -183,7 +183,7 @@ See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
 * **Key:** `uri-resolver`
 * **Type:** `function($relative as xs:string?, $baseUri as xs:string) as document-node()?`
 * **Description:** The URI resolver is used to redirect URI requests of the affected functions. A custom URI resolver implementation is provided as function with two parameters which has to resolve a given URI as first argument against a base URI (second argument) and have to return the requested document. An empty sequence as return value means, that the default URI resolver shall be used (as described in the default behavior).
-* **Default behavior:** The [URI mapper](./#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the document resource for the resolved URI as document node.
+* **Default behavior:** The [URI mapper](#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the document resource for the resolved URI as document node.
 * **Affected functions:**
     * `fn:doc`
     * `fn:doc-available`
@@ -194,7 +194,7 @@ See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
 * **Key:** `unparsed-text-resolver`
 * **Type:** `function(xs:string?, xs:string, xs:string?) as xs:string?`
 * **Description:** The Unparsed Text Resolver is used to redirect URI requests of the affected functions. A custom Unparsed Text Resolver implementation is provided as function with three parameters which has to resolve a given URI as first argument against a base URI (second argument) and have to return the requested text content. The third argument may provides an expected encoding. An empty sequence as return value means, that the default Unparsed Text Resolver shall be used (as described in the default behavior).
-* **Default behavior:** The [URI mapper](./#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the unparsed text resource for the resolved URI as xs:string. 
+* **Default behavior:** The [URI mapper](#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the unparsed text resource for the resolved URI as xs:string. 
 * **Affected functions:**
     * `fn:unparsed-text`
     * `fn:unparsed-text-lines`
@@ -205,7 +205,7 @@ See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
 * **Key:** `uri-collection-resolver`
 * **Type:** `function(xs:string?, xs:string) as xs:anyURI*`
 * **Description:** The URI Collection Resolver is used to redirect URI requests of the affected functions. A custom URI Collection Resolver implementation is provided as function with two parameters which has to resolve a given URI as first argument against a base URI (second argument) and have to return the requested collection of URIs.
-* **Default behavior:** The [URI mapper](./#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the collection resource for the resolved URI as a sequence of URIs. 
+* **Default behavior:** The [URI mapper](#URI-Mapper) (or the default URI Mapper) is used to resolve the given URI against the base URI. The underlying XSLT process is used to request the collection resource for the resolved URI as a sequence of URIs. 
 * **Affected functions:**
     * `fn:uri-collection`
     * `fn:collection`
@@ -215,7 +215,7 @@ See [Overwrite XPath Operators](./#Overwrite-XPath-Operators).
 
 * **Key:** `uri-mapper`
 * **Type:** `function($relative as xs:string, $baseUri as xs:string) as xs:anyURI`
-* **Description:** The URI mapper function is used to provide a default resolving for URIs. The default implementations of the [URI Resolver](./#URI-Resolver), [Unparsed Text Resolver](./#Unparsed-Text-Resolver) and [URI Collection Resolver](./#URI-Collection-Resolver) are using this mapper to resolve URIs (`$relative`) against a base URI (`$baseUri`).
+* **Description:** The URI mapper function is used to provide a default resolving for URIs. The default implementations of the [URI Resolver](#URI-Resolver), [Unparsed Text Resolver](#Unparsed-Text-Resolver) and [URI Collection Resolver](#URI-Collection-Resolver) are using this mapper to resolve URIs (`$relative`) against a base URI (`$baseUri`).
 * **Default behavior:** The default URI mapper is `fn:resolve-uri#2`.
 * **Affected functions:**
     * `fn:doc`
