@@ -129,6 +129,13 @@ The possible map fields are described bellow.
     * `fn:available-environment-variables`
     * `fn:environment-variable`
 
+#### Variables
+
+* **Key:** `variable-context`
+* **Type:** `map(xs:QName, item()*)`
+* **Description:** Reference to the [variable values of the XPath dynamic context](https://www.w3.org/TR/xpath-31/#dt-variable-values). It maps a variable value to a variable name. Variable references (`$variable_name`) may use the corresponding value if it does not reference to an inline variable (`let $x ...`, `for $x ...`) or function parameter (`function($x){...}`).
+* **Default behavior:** No variable values are available.
+
 
 #### Extension Functions
 
